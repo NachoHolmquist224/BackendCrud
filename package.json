@@ -1,0 +1,20 @@
+{
+  "name": "32-BACKEND-CRUD-SERVICIOS",
+  "version": "1.0.0",
+  "description": "Backend del proyecto de CRUD de servicios de programación",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "endpoint",
+    "middleware",
+    "documentos",
+    "modelos"
+  ],
+  "author": "Holmquist Ignacio",
+  "license": "ISC",
+  "packageManager": "pnpm@11.5.2",
+  "type": "module"
+}
