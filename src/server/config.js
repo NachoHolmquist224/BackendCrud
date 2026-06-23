@@ -10,12 +10,23 @@ export default class ServerConfig {
   constructor() {
     this.app = express();
     this.PORT = process.env.PORT || 3000;
+    this.middlewares();
   }
   //Aqui agregar los metodos del futuro objeto
 
+  middlewares() {
+    this.app.use(cors()); //permite conexiones desde cualquier origen
+    this.app.use(express.json()); //permite recibir datos en formato JSON
+    this.app.use(morgan("dev")); //muestra en consola las peticiones realizadas al servidor
+    const __dirname = dirname(fileURLToPath(import.meta.url));
+    this.app.use(express.static(__dirname + "/../../public")); //sirve archivos estáticos desde el directorio "public"
+  }
+
   listen() {
     this.app.listen(this.PORT, () => {
-      console.info(`Servidor corriendo en el puerto http://localhost:${this.PORT}`);
+      console.info(
+        `Servidor corriendo en el puerto http://localhost:${this.PORT}`,
+      );
     });
   }
 }
