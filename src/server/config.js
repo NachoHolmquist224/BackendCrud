@@ -3,7 +3,7 @@ import cors from "cors";
 import morgan from "morgan";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
-import { getDefaultAutoSelectFamilyAttemptTimeout } from "net";
+import '../database/db.js'; //importa la conexión a la base de datos
 
 export default class ServerConfig {
   //El objetivo del constructor es definir las propiedades del futuro objeto
