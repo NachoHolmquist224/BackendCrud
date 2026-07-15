@@ -10,7 +10,7 @@ const router = Router();
 // delete - eliminar informacion
 
 router.route("/test").get(prueba);
-router.route("/").post(validacionServicio, crearServicio).get(validacionIDservicio, listarServicios);
+router.route("/").post(validacionServicio, crearServicio).get(listarServicios);
 router.route("/:id").get(validacionIDservicio, obtenerServicioId).delete(validacionIDservicio, borrarServicioPorID).put([validacionIDservicio, validacionServicio], editarServicioPorID).patch(validacionIDservicio, editarServicioPorID);
 
 export default router

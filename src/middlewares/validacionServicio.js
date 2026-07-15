@@ -1,5 +1,6 @@
 import { body, param } from "express-validator";
 import resultadoValidacion from "./resultadoValidacion.js";
+import Servicio from "../models/servicio.js";
 
 export const validacionServicio = [
   body("nombreServicio")
@@ -8,7 +9,21 @@ export const validacionServicio = [
     .isString()
     .withMessage("El nombre del servicio debe ser una cadena de texto")
     .isLength({ min: 5, max: 100 })
-    .withMessage("El nombre del servicio debe tener entre 5 y 100 caracteres"),
+    .withMessage("El nombre del servicio debe tener entre 5 y 100 caracteres")
+    .custom(async (valor, { req }) => {
+      const servicioBuscado = await Servicio.findOne({ nombreServicio: valor });
+      console.log(servicioBuscado);
+      //Pregunto si no existe el servicioBuscado
+      if (!servicioBuscado) {
+        return true;
+      }
+      //Verificamos si estamos editando
+      if (req.params?.id && servicioBuscado._id.toString() === req.params.id) {
+        return true;
+      }
+      //Si ya existe un servicio con ese nombre entrega este error
+      throw new Error("El nombre del servicio ya existe en la base de datos");
+    }),
   body("precio")
     .notEmpty()
     .withMessage("El precio del servicio es obligatorio")
