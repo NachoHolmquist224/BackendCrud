@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { crearServicio, listarServicios, obtenerServicioId, borrarServicioPorID, editarServicioPorID, prueba } from "../controllers/servicios.controllers.js";
-import {validacionServicio, validacionIDservicio} from "../middlewares/validacionServicio.js";
+import {validacionServicio, validacionIDservicio, validacionServicioPatch} from "../middlewares/validacionServicio.js";
 
 const router = Router();
 //http://localhost:3000/api/servicios/
@@ -11,7 +11,7 @@ const router = Router();
 
 router.route("/test").get(prueba);
 router.route("/").post(validacionServicio, crearServicio).get(listarServicios);
-router.route("/:id").get(validacionIDservicio, obtenerServicioId).delete(validacionIDservicio, borrarServicioPorID).put([validacionIDservicio, validacionServicio], editarServicioPorID).patch(validacionIDservicio, editarServicioPorID);
+router.route("/:id").get(validacionIDservicio, obtenerServicioId).delete(validacionIDservicio, borrarServicioPorID).put([validacionIDservicio, validacionServicio], editarServicioPorID).patch(validacionServicioPatch, editarServicioPorID);
 
 export default router
  
