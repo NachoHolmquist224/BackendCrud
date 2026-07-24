@@ -37,6 +37,16 @@ const UsuarioSchema = new Schema(
       enum: ["Admin", "Cliente"],
       default: "Cliente",
     },
+    verificado: {
+      type: Boolean,
+      default: false,
+    },
+    codigoVerificacion: {
+      type: String,
+    },
+    fechaExpiracionCodigo: {
+      type: Date,
+    },
   },
   {
     timestamps: true,

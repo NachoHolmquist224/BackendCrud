@@ -20,7 +20,7 @@ export const crearServicio = async (req, res) => {
 export const listarServicios = async (req, res) => {
   try {
     const servicios = await Servicio.find();
-    res.status(200).json({ servicios });
+    res.status(200).json(servicios);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error al listar los servicios" });
@@ -34,7 +34,7 @@ export const obtenerServicioId = async (req, res) => {
     if (!servicio) {
       return res.status(404).json({ error: "Servicio no encontrado" });
     }
-    res.status(200).json({ servicio });
+    res.status(200).json(servicio);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error al obtener el servicio" });
