@@ -17,3 +17,5 @@ transporter
   .catch((error) =>
     console.error("Error al configurar el transporter de mails", error),
   );
+
+export { transporter };  
