@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { crearUsuario, listarUsuarios, obtenerUsuarioId, borrarUsuarioPorID, editarUsuarioPorID, registrarUsuario, confirmarCodigoVerificacion, solicitarNuevoCodigo} from "../controllers/usuarios.controllers.js";
+import { crearUsuario, listarUsuarios, obtenerUsuarioId, borrarUsuarioPorID, editarUsuarioPorID, registrarUsuario, confirmarCodigoVerificacion, solicitarNuevoCodigo, login} from "../controllers/usuarios.controllers.js";
 
 const router = Router();
 //http://localhost:3000/api/usuarios/
@@ -13,5 +13,6 @@ router.route("/registro").post(registrarUsuario);
 router.route("/:id").get(obtenerUsuarioId).delete(borrarUsuarioPorID).put(editarUsuarioPorID).patch(editarUsuarioPorID);
 router.route('/verificar-cuenta').post(confirmarCodigoVerificacion)
 router.route('/reenviar-codigo').post(solicitarNuevoCodigo)
+router.route('/login').post(login)
 
-export default router
+export default router  
