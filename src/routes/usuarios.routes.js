@@ -14,5 +14,8 @@ router.route("/:id").get(obtenerUsuarioId).delete(borrarUsuarioPorID).put(editar
 router.route('/verificar-cuenta').post(confirmarCodigoVerificacion)
 router.route('/reenviar-codigo').post(solicitarNuevoCodigo)
 router.route('/login').post(login)
+router.route('/perfil').get((req, res) => {
+    res.json({ message: 'Perfil de usuario' });
+});
 
 export default router  

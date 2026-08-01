@@ -1,5 +1,7 @@
 import Usuario from "../models/usuario.js";
 import { transporter } from "../utils/mailer.js";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 export const crearUsuario = async (req, res) => {
   try {

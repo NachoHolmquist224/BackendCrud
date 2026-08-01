@@ -18,6 +18,7 @@ export default class ServerConfig {
     this.app.use(cors()); //permite conexiones desde cualquier origen
     this.app.use(express.json()); //permite recibir datos en formato JSON
     this.app.use(morgan("dev")); //muestra en consola las peticiones realizadas al servidor
+    this.app.use(cookieParser()); //permite recibir cookies en las peticiones
     const __dirname = dirname(fileURLToPath(import.meta.url));
     this.app.use(express.static(__dirname + "/../../public")); //sirve archivos estáticos desde el directorio "public"
   }
