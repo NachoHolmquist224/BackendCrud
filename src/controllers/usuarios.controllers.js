@@ -1,6 +1,6 @@
 import Usuario from "../models/usuario.js";
 import { transporter } from "../utils/mailer.js";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
 export const crearUsuario = async (req, res) => {
@@ -282,3 +282,7 @@ export const login = async (req, res) => {
     res.status(500).json({ mensaje: "Ocurrio un error al loguear un usuario" });
   }
 };
+
+export const obtenerPerfil = async (req, res) => {
+  res.status(200).json({ mensaje: "Perfil de usuario", usuario: req.usuario });
+}

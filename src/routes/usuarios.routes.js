@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { crearUsuario, listarUsuarios, obtenerUsuarioId, borrarUsuarioPorID, editarUsuarioPorID, registrarUsuario, confirmarCodigoVerificacion, solicitarNuevoCodigo, login} from "../controllers/usuarios.controllers.js";
+import { crearUsuario, listarUsuarios, obtenerUsuarioId, borrarUsuarioPorID, editarUsuarioPorID, registrarUsuario, confirmarCodigoVerificacion, solicitarNuevoCodigo, login, obtenerPerfil} from "../controllers/usuarios.controllers.js";
+import {autenticador} from "../middlewares/authMiddlewares.js";
 
 const router = Router();
 //http://localhost:3000/api/usuarios/
@@ -14,8 +15,6 @@ router.route("/:id").get(obtenerUsuarioId).delete(borrarUsuarioPorID).put(editar
 router.route('/verificar-cuenta').post(confirmarCodigoVerificacion)
 router.route('/reenviar-codigo').post(solicitarNuevoCodigo)
 router.route('/login').post(login)
-router.route('/perfil').get((req, res) => {
-    res.json({ message: 'Perfil de usuario' });
-});
+router.route('/perfil').get(autenticador, obtenerPerfil);
 
 export default router  

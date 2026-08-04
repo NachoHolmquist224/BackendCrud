@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
+import cookieParser from "cookie-parser";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import '../database/db.js'; //importa la conexión a la base de datos
