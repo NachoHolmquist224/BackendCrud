@@ -1,9 +1,5 @@
 import Servicio from "../models/servicio.js";
 
-export const prueba = (req, res) => {
-  res.json("Ruta de prueba funcionando correctamente🤩");
-};
-
 export const crearServicio = async (req, res) => {
   try {
     //console.log(req.body);
