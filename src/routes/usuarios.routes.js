@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { crearUsuario, listarUsuarios, obtenerUsuarioId, borrarUsuarioPorID, editarUsuarioPorID, registrarUsuario, confirmarCodigoVerificacion, solicitarNuevoCodigo, login, obtenerPerfil} from "../controllers/usuarios.controllers.js";
+import { crearUsuario, listarUsuarios, obtenerUsuarioId, borrarUsuarioPorID, editarUsuarioPorID, registrarUsuario, confirmarCodigoVerificacion, solicitarNuevoCodigo, login, obtenerPerfil, logout} from "../controllers/usuarios.controllers.js";
 import {autenticador, esAdmin} from "../middlewares/authMiddlewares.js";
 
 const router = Router();
@@ -15,6 +15,7 @@ router.route("/:id").get(obtenerUsuarioId).delete(borrarUsuarioPorID).put(editar
 router.route('/verificar-cuenta').post(confirmarCodigoVerificacion)
 router.route('/reenviar-codigo').post(solicitarNuevoCodigo)
 router.route('/login').post(login)
+router.route('/logout').post(logout)
 
 //Ruta privada
 router.route('/perfil').get(autenticador, obtenerPerfil);

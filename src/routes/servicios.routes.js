@@ -5,7 +5,6 @@ import {
   obtenerServicioId,
   borrarServicioPorID,
   editarServicioPorID,
-  prueba,
 } from "../controllers/servicios.controllers.js";
 import {
   validacionServicio,
