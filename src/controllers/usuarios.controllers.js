@@ -26,54 +26,6 @@ export const listarUsuarios = async (req, res) => {
   }
 };
 
-export const obtenerUsuarioId = async (req, res) => {
-  try {
-    //Deberia validar que el id que me pasan sea un id valido de mongo.
-    const usuario = await Usuario.findById(req.params.id);
-    if (!usuario) {
-      return res.status(404).json({ error: "Usuario no encontrado" });
-    }
-    res.status(200).json({ usuario });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Error al obtener el usuario" });
-  }
-};
-
-export const borrarUsuarioPorID = async (req, res) => {
-  try {
-    //deberia validar que el id exista y sea un id de mongodb
-    const usuarioBorrado = await Usuario.findByIdAndDelete(req.params.id)
-    if (!usuarioBorrado) {
-      return res
-        .status(404)
-        .json({ mensaje: "No se encontro un usuario con el id enviado" });
-    }
-    res.status(200).json({mensaje: 'El usuario fue eliminado correctamente'});
-  } catch (error) {
-    console.error(error);
-    res
-      .status(500)
-      .json({ mensaje: "Ocurrio un error al intentar borrar un usuario por id" });
-  }
-};
-export const editarUsuarioPorID = async (req, res) => {
-  try {
-    //deberia validar que el id exista y sea un id de mongodb
-    const usuarioActualizado = await Usuario.findByIdAndUpdate(req.params.id, req.body, {new:true})
-    if (!usuarioActualizado) {
-      return res
-        .status(404)
-        .json({ mensaje: "No se encontro un usuario con el id enviado" });
-    }
-    res.status(200).json({mensaje: 'El usuario fue editado correctamente', usuario: usuarioActualizado});
-  } catch (error) {
-    console.error(error);
-    res
-      .status(500)
-      .json({ mensaje: "Ocurrio un error al intentar editar un usuario por id" });
-  }
-};
 export const registrarUsuario = async (req, res) => {
   try {
     //1- recibir el req
@@ -135,53 +87,70 @@ export const registrarUsuario = async (req, res) => {
   }
 };
 
-export const confirmarCodigoVerificacion = async(req, res) =>{
-  try{
-    const {email, codigo} = req.body;
+export const confirmarCodigoVerificacion = async (req, res) => {
+  try {
+    const { email, codigo } = req.body;
     //buscar el email del usuario
-    const usuarioBuscado = await Usuario.findOne({email})
-    if(!usuarioBuscado){
-      return res.status(404).json({mensaje: 'No se encontro ningún usuario con ese email'})
+    const usuarioBuscado = await Usuario.findOne({ email });
+    if (!usuarioBuscado) {
+      return res
+        .status(404)
+        .json({ mensaje: "No se encontro ningún usuario con ese email" });
     }
     //chequear si el estado es verificado
-    if(usuarioBuscado.verificado){
-      return res.status(400).json({mensaje: 'Esta cuenta ya esta verificada'})
+    if (usuarioBuscado.verificado) {
+      return res
+        .status(400)
+        .json({ mensaje: "Esta cuenta ya esta verificada" });
     }
 
     //chequear que el tiempo de expiracion del codigo siga vigente
-    if(new Date() > usuarioBuscado.fechaExpiracionCodigo){
-        return res.status(400).json({mensaje: "El código esta expirado. Por favor, solicita un nuevo código."})
+    if (new Date() > usuarioBuscado.fechaExpiracionCodigo) {
+      return res.status(400).json({
+        mensaje:
+          "El código esta expirado. Por favor, solicita un nuevo código.",
+      });
     }
 
-    if(usuarioBuscado.codigoVerificacion !== codigo){
-      return res.status(400).json({mensaje: "El código de verificación es incorrecto."})
+    if (usuarioBuscado.codigoVerificacion !== codigo) {
+      return res
+        .status(400)
+        .json({ mensaje: "El código de verificación es incorrecto." });
     }
     //aqui verificamos la cuenta del usuario
-    await Usuario.findByIdAndUpdate(usuarioBuscado._id,{
-      $set:{verificado:true},
-      $unset:{codigoVerificacion:1, fechaExpiracionCodigo:1}
-    })
+    await Usuario.findByIdAndUpdate(usuarioBuscado._id, {
+      $set: { verificado: true },
+      $unset: { codigoVerificacion: 1, fechaExpiracionCodigo: 1 },
+    });
 
-    res.status(200).json({mensaje: 'Cuenta verificada con exito. Ya puedes iniciar sesión.'})
-
-  }catch(error){
+    res.status(200).json({
+      mensaje: "Cuenta verificada con exito. Ya puedes iniciar sesión.",
+    });
+  } catch (error) {
     console.error(error);
-    res.status(500).json({ mensaje: "Ocurrio un error al validar el codigo de verificacion del usuario" });
+    res.status(500).json({
+      mensaje:
+        "Ocurrio un error al validar el codigo de verificacion del usuario",
+    });
   }
-}
+};
 
-export const solicitarNuevoCodigo = async(req, res) =>{
-  try{
-    const {email} = req.body
+export const solicitarNuevoCodigo = async (req, res) => {
+  try {
+    const { email } = req.body;
     //verificar que existe un usuario con el mail enviado
-    const usuarioBuscado = await Usuario.findOne({email})
-    if(!usuarioBuscado){
-      return res.status(404).json({mensaje:'No se encontró ningun usuario con el email enviado'})
+    const usuarioBuscado = await Usuario.findOne({ email });
+    if (!usuarioBuscado) {
+      return res.status(404).json({
+        mensaje: "No se encontró ningun usuario con el email enviado",
+      });
     }
 
     //verficamos que el usuario aún no fue validado
-    if(usuarioBuscado.verificado){
-      return res.status(400).json({mensaje:'Esta cuenta ya esta verificada'})
+    if (usuarioBuscado.verificado) {
+      return res
+        .status(400)
+        .json({ mensaje: "Esta cuenta ya esta verificada" });
     }
 
     //chequear que el tiempo de expiracion del codigo siga vigente, si quiero reenviar el codigo solo una vez que a expirado el primer codigo generado
@@ -197,15 +166,13 @@ export const solicitarNuevoCodigo = async(req, res) =>{
     const tiempoExpiracion = new Date(Date.now() + 15 * 60 * 1000);
 
     //actualizamos el dato en la BD
-    await Usuario.findByIdAndUpdate(usuarioBuscado._id,
-      {
-        codigoVerificacion,
-        fechaExpiracionCodigo: tiempoExpiracion
-      }
-    )
+    await Usuario.findByIdAndUpdate(usuarioBuscado._id, {
+      codigoVerificacion,
+      fechaExpiracionCodigo: tiempoExpiracion,
+    });
 
     //reenviar el mail con el nuevo codigo
-await transporter.sendMail({
+    await transporter.sendMail({
       from: '"Crud Servicios" <no-reply@crud-servicios.com>',
       to: email,
       subject: "Nuevo 🔑 Código de Verificación de Cuenta",
@@ -226,13 +193,16 @@ await transporter.sendMail({
     });
 
     //enviar respuesta al cliente
-    res.status(200).json({mensaje: 'El nuevo código de verificación fue enviado.'})
-
-  }catch(error){
-    console.error(error)
-    res.status(500).json({mensaje: 'Ocurrio un error al crear un nuevo código de verificación'})
+    res
+      .status(200)
+      .json({ mensaje: "El nuevo código de verificación fue enviado." });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      mensaje: "Ocurrio un error al crear un nuevo código de verificación",
+    });
   }
-}
+};
 
 export const login = async (req, res) => {
   try {
@@ -285,18 +255,33 @@ export const login = async (req, res) => {
 
 export const logout = async (req, res) => {
   try {
-    res.clearCookie("token",{
+    res.clearCookie("token", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",
       maxAge: 3600000,
-    })
-    res.status(200).json({mensaje: "Sesión cerrada exitosamente"})
+    });
+    res.status(200).json({ mensaje: "Sesión cerrada exitosamente" });
   } catch (error) {
-    res.status(500).json({mensaje:"Ocurrio un error al intentar cerrar sesion"})
+    res
+      .status(500)
+      .json({ mensaje: "Ocurrio un error al intentar cerrar sesion" });
   }
-}
+};
 
 export const obtenerPerfil = async (req, res) => {
-  res.status(200).json({ mensaje: "Perfil de usuario", usuario: req.usuario });
-}
+  try {
+    const usuarioBuscado = await Usuario.findById(req.usuario.id);
+    if(!usuarioBuscado) {
+      res.status(404).json({ mensaje: "No se encontro un usuario con ese id" });
+    }
+    const perfilUsuario = {
+      nombreUsuario: usuarioBuscado.nombreUsuario,
+      email: usuarioBuscado.email,
+      rol: usuarioBuscado.rol
+    }
+    res.status(200).json(perfilUsuario)
+  } catch (error) {
+    res.status(500).json({mensaje:"Ocurrio un error al obtener el perfil del usuario"});
+  }
+};
