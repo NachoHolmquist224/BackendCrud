@@ -26,7 +26,7 @@ export const listarServicios = async (req, res) => {
 export const obtenerServicioId = async (req, res) => {
   try {
     //Deberia validar que el id que me pasan sea un id valido de mongo.
-    const servicio = await Servicio.findById(req.params.id);
+    const servicio = await Servicio.findById(req.params.id).populate("categoria", "nombre descripcion")
     if (!servicio) {
       return res.status(404).json({ error: "Servicio no encontrado" });
     }
