@@ -13,3 +13,14 @@ export const crearCategoria = async (req, res) =>{
     }
 }
 
+export const listarCategorias = async (req, res) =>{
+    try {
+        const categorias = await Categoria.find();
+        res.status(200).json(categorias);
+        
+    } catch (error) {       
+        console.error(error)
+        res.status(500).json({mensaje:"Se produjo un error al listar las categorias"})
+        
+    }
+}
