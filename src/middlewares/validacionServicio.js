@@ -30,7 +30,7 @@ const reglasServicio = [
   body("categoria")
     .isString()
     .withMessage("La categoría del servicio debe ser una cadena de texto")
-    .isIn(["Desarrollo Web", "Backend & API", "Consultoría"])
+    //.isIn(["Desarrollo Web", "Backend & API", "Consultoría"])
     .withMessage(
       "La categoría del servicio debe ser una de las siguientes: Desarrollo Web, Backend & API, Consultoría",
     ),

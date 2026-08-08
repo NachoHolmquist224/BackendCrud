@@ -25,9 +25,9 @@ const ServicioSchema = new Schema(
       },
     },
     categoria: {
-      type: String,
+      type: Schema.Types.ObjectId,
+      ref: "categoria",
       required: true,
-      enum: ["Desarrollo Web", "Backend & API", "Consultoría"],
     },
     descripcion: {
       type: String,
