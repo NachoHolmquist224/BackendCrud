@@ -39,15 +39,29 @@ export const agregarAlCarrito = async (req, res) => {
 
 export const obtenerCarrito = async (req, res) => {
   try {
-    const userId = req.usuario.id
-    const carrito = await buscarOCrearCarrito(userId)
-    await carrito.populate('items.servicio', 'nombreServicio precio imagen')
+    const userId = req.usuario.id;
+    const carrito = await buscarOCrearCarrito(userId);
+    await carrito.populate("items.servicio", "nombreServicio precio imagen");
 
-    res.status(200).json(carrito)
+    res.status(200).json(carrito);
   } catch (error) {
     console.log(error);
+    res.status(500).json({ mensaje: "Error al obtener el carrito" });
+  }
+};
+
+export const vaciarCarrito = async (req, res) => {
+  try {
+    const userId = req.usuario.id;
+    const carrito = await buscarOCrearCarrito(userId);
+    carrito.items = [];
+    await carrito.save()
+
+    res.status(200).json({mensaje:"El carrito fue vaciado con exito", carrito})
+  } catch (error) {
+    console.error(error);
     res
       .status(500)
-      .json({ mensaje: "Error al obtener el carrito" });
+      .json({ mensaje: "Ocurrio un error al intentar vaciar el carrito" });
   }
 };
