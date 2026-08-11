@@ -55,13 +55,48 @@ export const vaciarCarrito = async (req, res) => {
     const userId = req.usuario.id;
     const carrito = await buscarOCrearCarrito(userId);
     carrito.items = [];
-    await carrito.save()
+    await carrito.save();
 
-    res.status(200).json({mensaje:"El carrito fue vaciado con exito", carrito})
+    res
+      .status(200)
+      .json({ mensaje: "El carrito fue vaciado con exito", carrito });
   } catch (error) {
     console.error(error);
     res
       .status(500)
       .json({ mensaje: "Ocurrio un error al intentar vaciar el carrito" });
+  }
+};
+
+export const restarCantidad = async (req, res) => {
+  try {
+    const userId = req.usuario.id;
+    const { servicioId } = req.params;
+
+    const carrito = await buscarOCrearCarrito(userId);
+    const itemIndex = carrito.items.findIndex(
+      (item) => item.servicio.toString() === servicioId,
+    );
+
+    if (itemIndex === -1) {
+      return res
+        .status(404)
+        .json({ mensaje: "El servicio no existe en el carrito" });
+    }
+
+    carrito.items[itemIndex].cantidad -= 1;
+
+    if (carrito.items[itemIndex].cantidad <= 0) {
+      carrito.items.splice(itemIndex, 1);
+    }
+
+    await carrito.save()
+
+    res.status(200).json({ mensaje: "El servicio fue restado con exito", carrito });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      mensaje: "Ocurrio un error al intentar restar la cantidad de un servicio",
+    });
   }
 };
