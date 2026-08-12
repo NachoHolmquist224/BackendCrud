@@ -16,7 +16,12 @@ export default class ServerConfig {
   //Aqui agregar los metodos del futuro objeto
 
   middlewares() {
-    this.app.use(cors()); //permite conexiones desde cualquier origen
+    this.app.use(cors({
+      origin: process.env.FRONTEND_URL || "http://localhost:5173",
+      credentials: true,
+      methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+      allowedHeaders: ["Content-Type", "Authorization"]
+    })); //permite conexiones desde cualquier origen
     this.app.use(express.json()); //permite recibir datos en formato JSON
     this.app.use(morgan("dev")); //muestra en consola las peticiones realizadas al servidor
     this.app.use(cookieParser()); //permite recibir cookies en las peticiones
